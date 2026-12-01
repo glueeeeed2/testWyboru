@@ -4,11 +4,11 @@ public class Question {
     private String question;
     private String[] answers;
 
-    private boolean correct;
+    private int correct;
 
     private boolean isCorrect;
 
-    public Question(String question, boolean correct, String answer1, String answer2, String answer3, String answer4 ) {
+    public Question(String question, int correct, String answer1, String answer2, String answer3, String answer4 ) {
         this.question = question;
         this.correct = correct;
         answers = new String[] {
@@ -18,5 +18,20 @@ public class Question {
                 answer4
         };
         this.isCorrect = false;
+    }
+
+    public String[] getAnswers() {
+        return answers;
+    }
+
+    public String getQuestion() {
+        return question;
+    }
+
+    public boolean checkQuestion(int question) {
+        if (question == correct) {
+            return true;
+        }
+        return false;
     }
 }

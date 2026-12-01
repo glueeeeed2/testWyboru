@@ -1,12 +1,15 @@
 package com.example.jh;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -16,10 +19,13 @@ import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
 
+    int currentQuestion = 0;
     private ArrayList<Question> questions;
     private RadioGroup radioGroup;
 
     private RadioButton button1, button2, button3, button4;
+
+    private RadioButton[] radioButtons;
 
     private TextView textView;
 
@@ -42,8 +48,45 @@ public class MainActivity extends AppCompatActivity {
         button3 = findViewById(R.id.radioButton3);
         button4 = findViewById(R.id.radioButton4);
         textView = findViewById(R.id.questionTextView);
-        checkButton = findViewById(R.id.buttonCheck);
 
+        radioButtons =  new RadioButton[]{
+                button1, button2, button3, button4
+        };
+        checkButton = findViewById(R.id.buttonCheck);
+        createQuestion();
+        insertQuestionToView(1);
+
+        checkButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (currentQuestion >= questions.size()) {
+                    checkButton.setEnabled(false);
+                    return;
+                }
+                insertQuestionToView(currentQuestion);
+                currentQuestion++;
+            }
+        });
 
     }
+
+    private void createQuestion() {
+        questions = new ArrayList<>();
+        questions.add(new Question("System Android powstal w oparciu o", 1, "System Windows", "System Linux", "Mac OS", "zostal napiany od zera"));
+        questions.add(new Question("Kolejne wersje systemu Android mają często", 2, "Jablko", "Pomior", "Ciastko", "Paella"));
+        questions.add(new Question("W jakim języku nie programuje się aplikacji na Android?", 2, "w Javie", "w Kotlinie", "w SQL", " w C#"));
+    }
+
+    private void insertQuestionToView(int whichQuestion) {
+       Question question = questions.get(whichQuestion);
+       textView.setText(question.getQuestion());
+       int currentButton = 0;
+       String answers[] = question.getAnswers();
+       for (RadioButton btn : radioButtons) {
+           btn.setText(answers[currentButton]);
+           currentButton++;
+       }
+    }
+
+
 }
