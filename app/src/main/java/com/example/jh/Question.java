@@ -28,10 +28,14 @@ public class Question {
         return question;
     }
 
-    public boolean checkQuestion(int question) {
-        if (question == correct) {
+    public boolean checkAnswer(int answer) {
+        if (answer == correct) {
+            isCorrect = true;
             return true;
         }
+
         return false;
     }
+
+
 }

@@ -31,6 +31,17 @@ public class MainActivity extends AppCompatActivity {
 
     private Button checkButton;
 
+
+    boolean checkAnswer() {
+        for (int i = 0; i <= radioButtons.length; i++) {
+            if (radioButtons[i].isChecked()) {
+                return questions.get(currentQuestion).checkAnswer(i);
+            }
+        }
+        return false;
+    }
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,7 +65,8 @@ public class MainActivity extends AppCompatActivity {
         };
         checkButton = findViewById(R.id.buttonCheck);
         createQuestion();
-        insertQuestionToView(1);
+        insertQuestionToView(0);
+
 
         checkButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -63,6 +75,14 @@ public class MainActivity extends AppCompatActivity {
                     checkButton.setEnabled(false);
                     return;
                 }
+
+                if (checkAnswer()) {
+                    Toast.makeText(MainActivity.this, "Poprawna odpowiedz!", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(MainActivity.this, "Niepoprawna odpowiedz!", Toast.LENGTH_SHORT).show();
+
+                }
+
                 insertQuestionToView(currentQuestion);
                 currentQuestion++;
             }
@@ -72,7 +92,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void createQuestion() {
         questions = new ArrayList<>();
-        questions.add(new Question("System Android powstal w oparciu o", 1, "System Windows", "System Linux", "Mac OS", "zostal napiany od zera"));
+        questions.add(new Question("System Android powstal w oparciu o", 1, "System Windows  ", "System Linux ", "Mac OS ", "zostal napiany od zera  "));
         questions.add(new Question("Kolejne wersje systemu Android mają często", 2, "Jablko", "Pomior", "Ciastko", "Paella"));
         questions.add(new Question("W jakim języku nie programuje się aplikacji na Android?", 2, "w Javie", "w Kotlinie", "w SQL", " w C#"));
     }
