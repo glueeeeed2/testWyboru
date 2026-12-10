@@ -1,5 +1,7 @@
 package com.example.jh;
 
+import static android.view.View.INVISIBLE;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -33,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
 
 
     boolean checkAnswer() {
-        for (int i = 0; i <= radioButtons.length; i++) {
+        for (int i = 0; i < radioButtons.length; i++) {
             if (radioButtons[i].isChecked()) {
                 return questions.get(currentQuestion).checkAnswer(i);
             }
@@ -80,11 +82,16 @@ public class MainActivity extends AppCompatActivity {
                     Toast.makeText(MainActivity.this, "Poprawna odpowiedz!", Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(MainActivity.this, "Niepoprawna odpowiedz!", Toast.LENGTH_SHORT).show();
-
                 }
 
-                insertQuestionToView(currentQuestion);
                 currentQuestion++;
+
+                if (currentQuestion < questions.size()) {
+                    insertQuestionToView(currentQuestion);
+                } else {
+                    textView.setText("PODSUMOWANIE");
+                    radioGroup.setVisibility(INVISIBLE);
+                }
             }
         });
 
@@ -101,7 +108,7 @@ public class MainActivity extends AppCompatActivity {
        Question question = questions.get(whichQuestion);
        textView.setText(question.getQuestion());
        int currentButton = 0;
-       String answers[] = question.getAnswers();
+       String[] answers = question.getAnswers();
        for (RadioButton btn : radioButtons) {
            btn.setText(answers[currentButton]);
            currentButton++;
