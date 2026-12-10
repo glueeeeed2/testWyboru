@@ -31,30 +31,34 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="130dp"
+
         >
 
         <RadioButton
             android:id="@+id/radioButton1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            app:buttonTint="#948a70"
             android:text="RadioButton" />
 
         <RadioButton
             android:id="@+id/radioButton2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            app:buttonTint="#948a70"
             android:text="RadioButton" />
 
         <RadioButton
             android:id="@+id/radioButton3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            app:buttonTint="#948a70"
             android:text="RadioButton" />
 
         <RadioButton
             android:id="@+id/radioButton4"
             android:layout_width="match_parent"
-
+            app:buttonTint="#948a70"
             android:layout_height="wrap_content"
             android:text="RadioButton" />
     </RadioGroup>
@@ -67,5 +71,14 @@
         android:layout_marginTop="20dp"
         android:layout_marginHorizontal="100dp"
         android:text="Next" />
+
+    <Button
+        android:id="@+id/buttonCheck2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="100dp"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="#948a70"
+        android:text="Check Answers" />
 
 </LinearLayout>

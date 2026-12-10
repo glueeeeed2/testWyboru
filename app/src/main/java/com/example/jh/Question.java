@@ -3,6 +3,7 @@ package com.example.jh;
 public class Question {
     private String question;
     private String[] answers;
+    private int choosedAnswer;
 
     private int correct;
 
@@ -22,6 +23,14 @@ public class Question {
 
     public String[] getAnswers() {
         return answers;
+    }
+
+    public int getChoosedAnswer() {
+        return choosedAnswer;
+    }
+
+    public void setChoosedAnswer(int choosedAnswer) {
+        this.choosedAnswer = choosedAnswer;
     }
 
     public boolean isCorrect() {

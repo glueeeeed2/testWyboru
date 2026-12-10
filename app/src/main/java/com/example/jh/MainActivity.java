@@ -34,11 +34,13 @@ public class MainActivity extends AppCompatActivity {
     private TextView scoreTextView;
 
     private Button checkButton;
+    private Button checkButton2;
 
 
     boolean checkAnswer() {
         for (int i = 0; i < radioButtons.length; i++) {
             if (radioButtons[i].isChecked()) {
+                questions.get(currentQuestion).setChoosedAnswer(i);
                 return questions.get(currentQuestion).checkAnswer(i);
             }
         }
@@ -80,6 +82,8 @@ public class MainActivity extends AppCompatActivity {
                 button1, button2, button3, button4
         };
         checkButton = findViewById(R.id.buttonCheck);
+        checkButton2 = findViewById(R.id.buttonCheck2);
+        checkButton2.setVisibility(INVISIBLE);
         createQuestion();
         insertQuestionToView(0);
 
@@ -101,13 +105,15 @@ public class MainActivity extends AppCompatActivity {
                 currentQuestion++;
 
                 if (currentQuestion < questions.size()) {
-                    insertQuestionToView(currentQuestion);
                     scoreTextView.setVisibility(INVISIBLE);
+                    insertQuestionToView(currentQuestion);
+
                 } else {
                     int correct = countCorrectAnswers();
                     textView.setText("PODSUMOWANIE");
                     radioGroup.setVisibility(INVISIBLE);
                     scoreTextView.setVisibility(VISIBLE);
+                    checkButton2.setVisibility(VISIBLE);
                     checkButton.setEnabled(false);
                     scoreTextView.setText("Odpowiedziano poprawnie na " + correct + "/ " + questions.size() + " pytan");
                 }
