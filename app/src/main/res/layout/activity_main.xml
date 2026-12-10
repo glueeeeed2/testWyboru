@@ -15,10 +15,16 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textSize="16sp"
-        android:layout_marginBottom="20dp"
         android:textStyle="bold"
         android:textColor="#1c1a14"
         android:text="Hello World!" />
+
+    <TextView
+        android:id="@+id/scoreTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="30dp"
+        android:text="" />
 
     <RadioGroup
         android:id="@+id/radioGroup"

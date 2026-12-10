@@ -1,6 +1,7 @@
 package com.example.jh;
 
 import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
 
 import android.os.Bundle;
 import android.view.View;
@@ -30,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
     private RadioButton[] radioButtons;
 
     private TextView textView;
+    private TextView scoreTextView;
 
     private Button checkButton;
 
@@ -61,6 +63,8 @@ public class MainActivity extends AppCompatActivity {
         button3 = findViewById(R.id.radioButton3);
         button4 = findViewById(R.id.radioButton4);
         textView = findViewById(R.id.questionTextView);
+        scoreTextView = findViewById(R.id.scoreTextView);
+
 
         radioButtons =  new RadioButton[]{
                 button1, button2, button3, button4
@@ -88,9 +92,11 @@ public class MainActivity extends AppCompatActivity {
 
                 if (currentQuestion < questions.size()) {
                     insertQuestionToView(currentQuestion);
+                    scoreTextView.setVisibility(INVISIBLE);
                 } else {
                     textView.setText("PODSUMOWANIE");
                     radioGroup.setVisibility(INVISIBLE);
+                    scoreTextView.setVisibility(VISIBLE);
                 }
             }
         });
