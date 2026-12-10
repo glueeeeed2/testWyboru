@@ -45,6 +45,16 @@ public class MainActivity extends AppCompatActivity {
         return false;
     }
 
+    int countCorrectAnswers() {
+        int correct = 0;
+        for (Question question : questions) {
+            if (question.isCorrect()) {
+                correct++;
+            }
+        }
+        return correct;
+    }
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -94,9 +104,12 @@ public class MainActivity extends AppCompatActivity {
                     insertQuestionToView(currentQuestion);
                     scoreTextView.setVisibility(INVISIBLE);
                 } else {
+                    int correct = countCorrectAnswers();
                     textView.setText("PODSUMOWANIE");
                     radioGroup.setVisibility(INVISIBLE);
                     scoreTextView.setVisibility(VISIBLE);
+                    checkButton.setEnabled(false);
+                    scoreTextView.setText("Odpowiedziano poprawnie na " + correct + "/ " + questions.size() + " pytan");
                 }
             }
         });

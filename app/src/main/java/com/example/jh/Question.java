@@ -24,6 +24,10 @@ public class Question {
         return answers;
     }
 
+    public boolean isCorrect() {
+        return isCorrect;
+    }
+
     public String getQuestion() {
         return question;
     }
